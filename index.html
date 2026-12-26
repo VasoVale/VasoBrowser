@@ -151,9 +151,13 @@
   <main>
     <h2>Preuzimanje / Download / Herunterladen</h2>
     <div class="button-group">
-      <a class="button" href="https://github.com/VasoVale/VasoBrowser/releases/latest" target="_blank" rel="noopener noreferrer">
-        ⬇ Vaso Browser
-        <span class="caption">Windows (.exe) · Android (.apk) – najnovija verzija · neueste Version · latest version</span>
+      <a class="button" id="dl-win" href="https://github.com/VasoVale/VasoBrowser/releases/latest" target="_blank" rel="noopener noreferrer">
+        ⬇ Windows
+        <span class="caption" id="cap-win">Vaso Browser (.exe) · Windows 10/11</span>
+      </a>
+      <a class="button" id="dl-and" href="https://github.com/VasoVale/VasoBrowser/releases/latest" target="_blank" rel="noopener noreferrer">
+        ⬇ Android
+        <span class="caption" id="cap-and">Vaso Browser (.apk) · Android 8+ · besplatno · kostenlos · free</span>
       </a>
       <a class="button" href="https://vaso-pavlicic.de/vasobrowser.html" target="_blank" rel="noopener noreferrer">
         📖 Uputstvo · Anleitung
@@ -172,5 +176,17 @@
     <p><a href="https://vaso-pavlicic.de" target="_blank" rel="noopener noreferrer">Vasova strana – Vaso Seite</a></p>
     <p>&copy; 2025–2026 Vaso Pavličić · Sva prava zadržana · Alle Rechte vorbehalten</p>
   </footer>
+  <script>
+    /* Direktni linkovi na .exe i .apk iz najnovijeg GitHub izdanja (ako GitHub ne odgovori, dugmad vode na stranicu izdanja) */
+    fetch("https://api.github.com/repos/VasoVale/VasoBrowser/releases/latest").then(function (r) { return r.json(); }).then(function (rel) {
+      (rel.assets || []).forEach(function (a) {
+        var m = /_v([\d.]+)\.(exe|apk)$/i.exec(a.name); if (!m) return;
+        var id = m[2].toLowerCase() === "exe" ? "win" : "and";
+        document.getElementById("dl-" + id).href = a.browser_download_url;
+        var c = document.getElementById("cap-" + id);
+        c.textContent = c.textContent.replace("Vaso Browser", "Vaso Browser " + m[1]);
+      });
+    }).catch(function () {});
+  </script>
 </body>
 </html>
